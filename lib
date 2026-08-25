@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Library Management System</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7fb;
+            color: #1e293b;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background: linear-gradient(180deg, #0f172a, #1e293b);
+            color: white;
+            padding: 25px 15px;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo i {
+            font-size: 42px;
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
+
+        .logo h2 {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .logo p {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 5px;
+        }
+
+        .nav a {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            color: #cbd5e1;
+            padding: 14px 18px;
+            margin: 6px 0;
+            border-radius: 10px;
+            transition: 0.3s;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav a:hover {
+            background: #334155;
+            color: white;
+            transform: translateX(3px);
+        }
+
+        .nav a.active {
+            background: #0284c7;
+            color: white;
+        }
+
+        .nav i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .main {
+            margin-left: 250px;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            padding: 22px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            color: #0f172a;
+        }
+
+        .header p {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .profile-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #e0f2fe;
+            color: #0284c7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        /* Content */
+        .content {
+            padding: 35px;
+        }
+
+        .welcome {
+            background: linear-gradient(135deg, #0284c7, #0ea5e9);
+            color: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px rgba(2, 132, 199, 0.2);
+        }
+
+        .welcome h2 {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #e0f2fe;
+            font-size: 14px;
+        }
+
+        /* Cards */
+        .section-title {
+            margin-bottom: 18px;
+            font-size: 18px;
+            color: #0f172a;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 14px;
+            padding: 25px 20px;
+            text-decoration: none;
+            color: inherit;
+            border: 1px solid #e2e8f0;
+            transition: 0.3s;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(15, 23, 42, 0.1);
+            border-color: #bae6fd;
+        }
+
+        .card-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 18px;
+        }
+
+        .blue {
+            background: #e0f2fe;
+            color: #0284c7;
+        }
+
+        .green {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .orange {
+            background: #ffedd5;
+            color: #ea580c;
+        }
+
+        .purple {
+            background: #f3e8ff;
+            color: #9333ea;
+        }
+
+        .card h3 {
+            font-size: 16px;
+            margin-bottom: 7px;
+            color: #0f172a;
+        }
+
+        .card p {
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        .arrow {
+            margin-top: 18px;
+            color: #0284c7;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 30px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .logo {
+                margin-bottom: 20px;
+            }
+
+            .nav {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .header {
+                padding: 20px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .nav {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 19px;
+            }
+
+            .profile {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fas fa-book-open"></i>
+            <h2>College Library</h2>
+            <p>Library Management System</p>
+        </div>
+
+        <nav class="nav">
+            <a href="#" class="active">
+                <i class="fas fa-home"></i>
+                Dashboard
+            </a>
+
+            <a href="books.php">
+                <i class="fas fa-book"></i>
+                Manage Books
+            </a>
+
+            <a href="students.php">
+                <i class="fas fa-users"></i>
+                Manage Students
+            </a>
+
+            <a href="issue.php">
+                <i class="fas fa-book-open"></i>
+                Issue Book
+            </a>
+
+            <a href="return.php">
+                <i class="fas fa-rotate-left"></i>
+                Return Book
+            </a>
+
+            <a href="transactions.php">
+                <i class="fas fa-receipt"></i>
+                Transactions
+            </a>
+        </nav>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main">
+
+        <!-- Header -->
+        <header class="header">
+            <div>
+                <h1>Library Dashboard</h1>
+                <p>Manage your college library efficiently</p>
+            </div>
+
+            <div class="profile">
+                <div class="profile-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <span>Administrator</span>
+            </div>
+        </header>
+
+
+        <!-- Content -->
+        <section class="content">
+
+            <!-- Welcome Banner -->
+            <div class="welcome">
+                <h2>Welcome to the Library Management System 👋</h2>
+                <p>
+                    Manage books, students, book issues, returns and transactions
+                    from one convenient dashboard.
+                </p>
+            </div>
+
+
+            <!-- Management Cards -->
+            <h3 class="section-title">Library Management</h3>
+
+            <div class="cards">
+
+                <a href="books.php" class="card">
+                    <div class="card-icon blue">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>Manage Books</h3>
+                    <p>Add, update, remove and view books available in the library.</p>
+                    <div class="arrow">
+                        Open Management →
+                    </div>
+                </a>
+
+
+                <a href="students.php" class="card">
+                    <div class="card-icon green">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Manage Students</h3>
+                    <p>Manage student records and library membership information.</p>
+                    <div class="arrow">
+                        Open Management →
+                    </div>
+                </a>
+
+
+                <a href="issue.php" class="card">
+                    <div class="card-icon orange">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>Issue Book</h3>
+                    <p>Issue books to students and maintain accurate lending records.</p>
+                    <div class="arrow">
+                        Issue a Book →
+                    </div>
+                </a>
+
+
+                <a href="return.php" class="card">
+                    <div class="card-icon purple">
+                        <i class="fas fa-rotate-left"></i>
+                    </div>
+                    <h3>Return Book</h3>
+                    <p>Process returned books and keep availability information updated.</p>
+                    <div class="arrow">
+                        Return a Book →
+                    </div>
+                </a>
+
+            </div>
+
+
+            <!-- Transactions -->
+            <h3 class="section-title" style="margin-top: 35px;">
+                Records & Reports
+            </h3>
+
+            <div class="cards">
+
+                <a href="transactions.php" class="card">
+                    <div class="card-icon purple">
+                        <i class="fas fa-receipt"></i>
+                    </div>
+                    <h3>View Transactions</h3>
+                    <p>
+                        View complete records of book issues, returns and
+                        library transactions.
+                    </p>
+                    <div class="arrow">
+                        View Transactions →
+                    </div>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer>
+            © 2026 College Library Management System. All Rights Reserved.
+        </footer>
+
+    </main>
+
+</body>
+</html>
